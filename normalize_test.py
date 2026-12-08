@@ -1,5 +1,5 @@
-import cv2
-import mediapipe as mp
+import cv2  # pyright: ignore[reportMissingImports]
+import mediapipe as mp  # pyright: ignore[reportMissingImports]
 from pathlib import Path
 
 

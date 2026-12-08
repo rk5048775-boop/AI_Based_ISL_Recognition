@@ -1,11 +1,27 @@
 
-import cv2
+import importlib
 import math
-import mediapipe as mp
-import pandas as pd
-import joblib
-
 from pathlib import Path
+
+try:
+    mp = importlib.import_module("mediapipe")
+except ModuleNotFoundError as exc:
+    if exc.name != "mediapipe":
+        raise
+    raise SystemExit(
+        "Missing dependency 'mediapipe'. Install it in the active Python environment "
+        "with: python -m pip install mediapipe"
+    ) from exc
+
+try:
+    cv2 = importlib.import_module("cv2")
+except ModuleNotFoundError as exc:
+    if exc.name != "cv2":
+        raise
+    raise SystemExit(
+        "Missing dependency 'opencv-python'. Install it in the active Python environment "
+        "with: python -m pip install opencv-python"
+    ) from exc
 
 
 # ---------------------------------
@@ -21,6 +37,16 @@ HAND_MODEL_PATH = BASE_DIR / "models" / "hand_landmarker.task"
 # LOAD TRAINED CLASSIFIER
 # ---------------------------------
 print("Loading ISL recognition model...")
+
+try:
+    joblib = importlib.import_module("joblib")
+except ModuleNotFoundError as exc:
+    if exc.name != "joblib":
+        raise
+    raise SystemExit(
+        "Missing dependency 'joblib'. Install it in the active Python environment "
+        "with: python -m pip install joblib"
+    ) from exc
 
 model = joblib.load(MODEL_PATH)
 
@@ -212,15 +238,8 @@ with HandLandmarker.create_from_options(options) as landmarker:
             for hand in hands:
                 draw_hand(frame, hand)
 
-            # Prepare input in the same column format
-            # used during model training
-            if hasattr(model, "feature_names_in_"):
-                input_data = pd.DataFrame(
-                    [features],
-                    columns=model.feature_names_in_
-                )
-            else:
-                input_data = pd.DataFrame([features])
+            # A single-row feature list avoids requiring pandas at runtime.
+            input_data = [features]
 
             # Predict alphabet
             probabilities = model.predict_proba(input_data)[0]

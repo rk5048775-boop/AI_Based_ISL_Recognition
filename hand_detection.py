@@ -1,6 +1,25 @@
-import cv2
-import mediapipe as mp
+import importlib
 from pathlib import Path
+
+try:
+    cv2 = importlib.import_module("cv2")
+except ModuleNotFoundError as exc:
+    if exc.name == "cv2":
+        raise SystemExit(
+            "OpenCV is not installed. Install it with: "
+            "python -m pip install opencv-python"
+        ) from exc
+    raise
+
+try:
+    mp = importlib.import_module("mediapipe")
+except ModuleNotFoundError as exc:
+    if exc.name == "mediapipe":
+        raise SystemExit(
+            "MediaPipe is not installed. Install it with: "
+            "python -m pip install mediapipe"
+        ) from exc
+    raise
 
 # -----------------------------
 # MediaPipe setup

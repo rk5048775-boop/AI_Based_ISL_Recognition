@@ -1,10 +1,10 @@
 
-import pandas as pd
-import joblib
+import pandas as pd  # pyright: ignore[reportMissingModuleSource]
+import joblib  # pyright: ignore[reportMissingImports]
 
 from pathlib import Path
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.ensemble import RandomForestClassifier  # pyright: ignore[reportMissingModuleSource]
+from sklearn import metrics  # pyright: ignore[reportMissingModuleSource]
 
 
 # ==========================================
@@ -98,7 +98,7 @@ print("\nEvaluating validation data...")
 
 predictions = model.predict(X_val)
 
-accuracy = accuracy_score(y_val, predictions)
+accuracy = metrics.accuracy_score(y_val, predictions)
 
 print("\n================================")
 print("       VALIDATION RESULTS")
@@ -109,7 +109,7 @@ print(f"Accuracy: {accuracy * 100:.2f}%")
 print("\nClassification Report:\n")
 
 print(
-    classification_report(
+    metrics.classification_report(
         y_val,
         predictions,
         labels=list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"),

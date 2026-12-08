@@ -1,8 +1,27 @@
 
-import cv2
 import csv
+import importlib
 import math
-import mediapipe as mp
+
+try:
+    cv2 = importlib.import_module("cv2")
+except ModuleNotFoundError as error:
+    if error.name != "cv2":
+        raise
+    raise ModuleNotFoundError(
+        "OpenCV is required. Install it in the active Python environment "
+        "with: python -m pip install opencv-python"
+    ) from error
+
+try:
+    mp = importlib.import_module("mediapipe")
+except ModuleNotFoundError as error:
+    if error.name != "mediapipe":
+        raise
+    raise ModuleNotFoundError(
+        "MediaPipe is required. Install it in the active Python environment "
+        "with: python -m pip install mediapipe"
+    ) from error
 
 from pathlib import Path
 
